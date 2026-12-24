@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a bug in AgentTradeHarness, its MCP/OpenAPI harness, or the web UI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please make sure you do **not** paste any API keys, tokens, or personal broker/account credentials below.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - MCP / OpenAPI 3.1 Agent Harness
+        - 9-Role Institutional Desk / SSRN Engine
+        - Dashboard UI / Candlestick Charts
+        - Paper Broker / Risk Manager
+        - Local Setup / Bootstrap / Launcher
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `python3 run.py`
+        2. Call tool / click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS & Python Version
+      placeholder: "e.g., macOS 15.x, Python 3.12, Claude Code / Gemini CLI"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `python3 -m src.pilot_runner doctor --offline-demo` (optional)
+      render: json

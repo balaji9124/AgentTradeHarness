@@ -1,0 +1,41 @@
+name: Feature Request
+description: Propose a new tool, quant strategy, chart indicator, or AI agent workflow
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area
+      options:
+        - MCP / OpenAPI 3.1 Agent Harness
+        - 9-Role Institutional Desk / SSRN Strategy
+        - Dashboard UI / Charts / Order Blocks
+        - Portfolio Analytics / Tax X-Ray
+        - Security / SEBI Safety Guardrails
+        - Documentation / Companion Skill
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal
+      description: What workflow or capability would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected tool schema, UI behavior, or academic/quant rationale.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Regulatory & Safety Alignment
+      options:
+        - label: Compatible with `PAPER_ONLY` default, LIMIT-only execution, and 2-step human confirmation
+          required: true
+        - label: Keeps AgentTradeHarness local-first with zero telemetry and no advisory/return claims
+          required: true

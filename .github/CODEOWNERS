@@ -1,0 +1,13 @@
+# Default repository owner
+* @balaji9124
+
+# Safety-critical execution, risk, MCP harness & regulatory files
+/config.yaml @balaji9124
+/DISCLAIMER.md @balaji9124
+/PRIVACY.md @balaji9124
+/src/risk_manager.py @balaji9124
+/src/mcp_server.py @balaji9124
+/src/paper_broker.py @balaji9124
+/src/broker_adapter.py @balaji9124
+/src/secure_store.py @balaji9124
+/.github/ @balaji9124

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test & Safety Gate (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Python & Shell syntax checks
+        run: |
+          python -m py_compile run.py src/*.py tests/*.py
+          bash -n start.sh Start_AgentTradeHarness.command scripts/*.sh
+
+      - name: Verify SEBI & PAPER_ONLY safety defaults in config.yaml
+        run: |
+          python - << 'EOF'
+          import json, yaml
+
+          with open("config.yaml", encoding="utf-8") as f:
+              cfg = yaml.safe_load(f)
+
+          assert cfg.get("mode") == "PAPER_ONLY", f"Expected mode=PAPER_ONLY, got {cfg.get('mode')}"
+          assert cfg.get("live", {}).get("dry_run") is True, "live.dry_run must default to True"
+          assert cfg.get("risk", {}).get("allow_market_orders") is False, "allow_market_orders must be False"
+          assert cfg.get("risk", {}).get("max_orders_per_second", 99) <= 9, "max_orders_per_second must be <= 9"
+          assert cfg.get("telegram", {}).get("enabled") is False, "telegram.enabled should default to False"
+
+          with open("mcp_config.example.json", encoding="utf-8") as f:
+              mcp_cfg = json.load(f)
+          assert "agent-trade-harness" in mcp_cfg.get("mcpServers", {}), "Missing agent-trade-harness in mcp_config.example.json"
+          print("SEBI & PAPER_ONLY safety defaults verified OK.")
+          EOF
+
+      - name: Run full unit & integration test suite
+        env:
+          NSE_ADVISOR_NO_BOOTSTRAP: "1"
+        run: python -m unittest discover -s tests -v
