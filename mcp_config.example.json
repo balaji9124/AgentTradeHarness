@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "agent-trade-harness": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "src.pilot_runner",
+        "--config",
+        "/path/to/AgentTradeHarness/config.yaml",
+        "mcp-server"
+      ],
+      "cwd": "/path/to/AgentTradeHarness"
+    },
+    "agent-trade-harness-http": {
+      "url": "http://127.0.0.1:8585/mcp",
+      "transport": "streamable-http"
+    },
+    "nse-bhavcopy": {
+      "url": "https://mcp.nseindia.in/bhavcopy/cm/mcp",
+      "transport": "streamable-http"
+    },
+    "cm-market": {
+      "url": "https://mcp.nseindia.in/cmmkt/mcp",
+      "transport": "streamable-http"
+    }
+  },
+  "openapi_for_chatgpt_grok_gemini_rest_agents": {
+    "openapi_schema_url": "http://127.0.0.1:8585/api/agent/openapi.json",
+    "connection_guides_url": "http://127.0.0.1:8585/api/agent/connect",
+    "universal_tool_call_url": "http://127.0.0.1:8585/api/agent/call",
+    "per_tool_call_template": "http://127.0.0.1:8585/api/agent/call/<tool_name>"
+  }
+}

@@ -1,0 +1,43 @@
+# Secrets, daily broker tokens & local state — NEVER commit
+.env
+.env.*
+*.key
+*.pem
+*.secret
+mcp_config.json
+config.local.yaml
+state/*
+!state/.gitkeep
+state/.kite_session.json
+state/.telegram_session.json
+state/.llm_token.json
+state/.tickertape_mcp_session.json
+state/tickertape_portfolio.json
+state/daily_portfolio_advisory.json
+state/advisor_state.json
+state/watchdogs.json
+state/portfolio.json
+state/*.bak
+state/*.tmp
+state/pilot.lock
+config.yaml.bak
+
+# Runtime caches, logs & generated reports
+logs/
+data/cache/
+data/earnings_cache.json
+reports/
+
+# Python, IDE & OS artifacts
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.vscode/
+.idea/
+*.swp
+*.log
+.DS_Store
