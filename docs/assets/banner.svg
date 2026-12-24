@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="AgentTradeHarness Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#111c36"/>
+      <stop offset="100%" stop-color="#0f2937"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="78%" r="46%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#a5b4fc"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base rounded card -->
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#334155" stroke-opacity="0.65" stroke-width="1.5"/>
+
+  <!-- Subtle candlestick & trendline motif on right -->
+  <g opacity="0.22" stroke-linecap="round">
+    <line x1="910" y1="68" x2="910" y2="178" stroke="#34d399" stroke-width="3"/>
+    <rect x="900" y="96" width="20" height="52" rx="4" fill="#10b981"/>
+
+    <line x1="955" y1="88" x2="955" y2="195" stroke="#f87171" stroke-width="3"/>
+    <rect x="945" y="112" width="20" height="44" rx="4" fill="#ef4444"/>
+
+    <line x1="1000" y1="62" x2="1000" y2="165" stroke="#34d399" stroke-width="3"/>
+    <rect x="990" y="84" width="20" height="58" rx="4" fill="#10b981"/>
+
+    <line x1="1045" y1="48" x2="1045" y2="145" stroke="#34d399" stroke-width="3"/>
+    <rect x="1035" y="68" width="20" height="50" rx="4" fill="#10b981"/>
+
+    <line x1="1090" y1="38" x2="1090" y2="132" stroke="#38bdf8" stroke-width="3"/>
+    <rect x="1080" y="54" width="20" height="48" rx="4" fill="#0ea5e9"/>
+
+    <polyline points="885,175 910,145 955,152 1000,115 1045,92 1090,66 1140,46" fill="none" stroke="#a5b4fc" stroke-width="3.5"/>
+  </g>
+
+  <!-- Top accent bar -->
+  <rect x="64" y="48" width="84" height="5" rx="2.5" fill="url(#accentLine)"/>
+
+  <!-- Main Title -->
+  <text x="64" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2" fill="url(#titleGrad)">AgentTradeHarness</text>
+
+  <!-- Subtitle -->
+  <text x="64" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#cbd5e1">Local-First AI Agent Harness &amp; 9-Role Institutional Paper-Trading Workbench</text>
+  <text x="64" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#94a3b8">Operate directly from Claude · Gemini · ChatGPT · Grok · Cursor · LM Studio — or the built-in Web UI</text>
+
+  <!-- Colorful Pill Badges -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">
+    <!-- Pill 1: MCP + OpenAPI -->
+    <rect x="64" y="226" width="194" height="36" rx="18" fill="#312e81" stroke="#6366f1" stroke-width="1.2"/>
+    <text x="161" y="249" text-anchor="middle" fill="#e0e7ff">⚡ MCP + OpenAPI 3.1</text>
+
+    <!-- Pill 2: 31 Tools -->
+    <rect x="272" y="226" width="132" height="36" rx="18" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="338" y="249" text-anchor="middle" fill="#e0f2fe">🧰 31 AI Tools</text>
+
+    <!-- Pill 3: PAPER_ONLY -->
+    <rect x="418" y="226" width="174" height="36" rx="18" fill="#78350f" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="505" y="249" text-anchor="middle" fill="#fef3c7">🛡️ PAPER_ONLY Lock</text>
+
+    <!-- Pill 4: 93 Tests -->
+    <rect x="606" y="226" width="166" height="36" rx="18" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+    <text x="689" y="249" text-anchor="middle" fill="#d1fae5">✅ 93 Tests Passing</text>
+
+    <!-- Pill 5: Zero Telemetry -->
+    <rect x="786" y="226" width="176" height="36" rx="18" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="874" y="249" text-anchor="middle" fill="#e2e8f0">🔒 100% Local · MIT</text>
+  </g>
+</svg>
